@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!--
+====================================================================
+  POTENTIAL MAINTENANCE — RENT-READY PROPERTY MAINTENANCE SITE
+====================================================================
+  CHANGELOG
+  v1.0 — 2026-12-16 — First build, on the owner's word the same day.
+                       Single-file HTML, no frameworks, no build step.
+                       Experience copy rests on the clean resume:
+                       Operator and Manager of Potential Realty,
+                       2009 to present.
+  No prices on this site — no maintenance pricing has been settled.
+  Quotes are in person. This site makes no claim that any new
+  company is formed, licensed, insured, or bonded. Work that needs
+  a licence is referred out, and the site says so in plain words.
+====================================================================
+-->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Potential Maintenance | Rent-Ready Property Maintenance, Piedmont Triad</title>
+<meta name="description" content="Rent-ready property maintenance in the Piedmont Triad, North Carolina: clean outs, turnover work, lock changes, and light maintenance and repairs. Quotes in person.">
+<style>
+  :root{
+    --ink:#1f2d2b;
+    --paper:#faf7f2;
+    --accent:#2f6f5e;
+    --accent-2:#e8a33d;
+    --muted:#6b7a77;
+    --card:#ffffff;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6;}
+  a{color:var(--accent);text-decoration:none;}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 24px;}
+  header{position:sticky;top:0;z-index:50;background:rgba(250,247,242,0.95);backdrop-filter:blur(6px);border-bottom:1px solid rgba(0,0,0,0.06);}
+  nav{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;max-width:1100px;margin:0 auto;}
+  .logo{font-weight:700;font-size:1.25rem;color:var(--accent);letter-spacing:0.5px;}
+  .logo span{color:var(--accent-2);}
+  nav ul{display:flex;gap:28px;list-style:none;}
+  nav ul li a{color:var(--ink);font-weight:500;font-size:0.95rem;}
+  nav ul li a:hover{color:var(--accent);}
+  .nav-cta{background:var(--accent);color:#fff;padding:10px 18px;border-radius:999px;font-weight:600;font-size:0.9rem;}
+  .nav-cta:hover{background:#255a4c;}
+  @media (max-width:760px){nav ul{display:none;}}
+  .hero{padding:64px 0 56px;background:linear-gradient(135deg,#e7f4ec,#fdf6e0);border-bottom:1px solid rgba(47,111,94,0.12);}
+  .eyebrow{color:var(--accent-2);font-weight:700;letter-spacing:1.5px;text-transform:uppercase;font-size:0.8rem;margin-bottom:12px;display:block;}
+  h1{font-size:2.6rem;line-height:1.15;margin-bottom:18px;}
+  .hero p.lead{color:var(--muted);font-size:1.1rem;max-width:56ch;margin-bottom:28px;}
+  .btn-row{display:flex;gap:14px;flex-wrap:wrap;}
+  .btn{display:inline-block;padding:14px 26px;border-radius:999px;font-weight:600;font-size:1rem;border:2px solid transparent;}
+  .btn-primary{background:var(--accent);color:#fff;}
+  .btn-primary:hover{background:#255a4c;}
+  .btn-secondary{border-color:var(--accent);color:var(--accent);background:transparent;}
+  .btn-secondary:hover{background:var(--accent);color:#fff;}
+  .trust-strip{display:flex;gap:32px;flex-wrap:wrap;margin-top:36px;color:var(--muted);font-size:0.9rem;}
+  .trust-strip span{font-weight:600;}
+  section{padding:64px 0;}
+  .section-head{text-align:center;max-width:680px;margin:0 auto 40px;}
+  .section-head h2{font-size:2rem;margin-bottom:10px;}
+  .section-head p{color:var(--muted);}
+  .services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;}
+  .service-card{background:var(--card);border-radius:var(--radius);padding:28px;box-shadow:0 4px 16px rgba(31,45,43,0.06);border:1px solid rgba(0,0,0,0.05);border-top:4px solid var(--accent);}
+  .service-card h3{font-size:1.15rem;margin-bottom:8px;}
+  .service-card p{color:var(--muted);font-size:0.95rem;}
+  .about{background:var(--card);border-top:1px solid rgba(0,0,0,0.06);border-bottom:1px solid rgba(0,0,0,0.06);}
+  .about-text{max-width:760px;margin:0 auto;}
+  .about-text h2{font-size:1.9rem;margin-bottom:14px;text-align:center;}
+  .about-text p{color:var(--muted);margin-bottom:14px;}
+  .about-text p strong{color:var(--ink);}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;}
+  .step{background:var(--card);border-radius:var(--radius);padding:28px;border:1px solid rgba(0,0,0,0.05);box-shadow:0 4px 16px rgba(31,45,43,0.06);}
+  .step .num{width:40px;height:40px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;margin-bottom:14px;}
+  .step h3{font-size:1.1rem;margin-bottom:8px;}
+  .step p{color:var(--muted);font-size:0.95rem;}
+  .area-list{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:24px;}
+  .area-chip{background:var(--card);border:1px solid rgba(0,0,0,0.08);padding:10px 18px;border-radius:999px;font-weight:600;font-size:0.9rem;}
+  footer{background:var(--ink);color:rgba(255,255,255,0.75);padding:48px 0 28px;}
+  .footer-inner{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:32px;margin-bottom:32px;}
+  @media (max-width:700px){.footer-inner{grid-template-columns:1fr;}}
+  footer h4{color:#fff;margin-bottom:14px;font-size:1rem;}
+  footer ul{list-style:none;}
+  footer ul li{margin-bottom:8px;font-size:0.9rem;}
+  footer ul li a{color:rgba(255,255,255,0.75);}
+  footer ul li a:hover{color:#fff;}
+  .footer-bottom{border-top:1px solid rgba(255,255,255,0.1);padding-top:20px;text-align:center;font-size:0.8rem;color:rgba(255,255,255,0.5);}
+  .call-bar{display:none;}
+  @media (max-width:760px){
+    .call-bar{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:60;background:#fff;border-top:1px solid rgba(0,0,0,0.12);padding:10px 14px;box-shadow:0 -6px 18px rgba(31,45,43,0.12);}
+    .call-bar a{flex:1;text-align:center;padding:12px 8px;border-radius:999px;font-weight:700;font-size:0.95rem;}
+    .call-bar .cb-call{background:var(--accent);color:#fff;}
+    .call-bar .cb-quote{border:2px solid var(--accent);color:var(--accent);}
+    body{padding-bottom:64px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="logo">Potential <span>Maintenance</span></div>
+    <ul>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#area">Service Area</a></li>
+      <li><a href="tel:+13368033688" class="nav-cta">Call (336) 803-3688</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Trinity · High Point · Archdale · Greensboro · Grifton, North Carolina</span>
+    <h1>We get houses rent-ready.</h1>
+    <p class="lead">Clean outs, turnover work, lock changes, and light maintenance and repairs — the work between one tenant and the next, or between a house sitting empty and a house on the market. One call, and the list gets handled.</p>
+    <div class="btn-row">
+      <a href="tel:+13368033688" class="btn btn-primary">Call Michael: (336) 803-3688</a>
+      <a href="mailto:potentialrealty2@gmail.com" class="btn btn-secondary">Email for a Quote</a>
+    </div>
+    <div class="trust-strip">
+      <span>Running rentals since 2009</span>
+      <span>Sixteen rentals under management at the height</span>
+      <span>Quotes in person</span>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">What We Do</span>
+      <h2>Rent-ready services</h2>
+      <p>Every job starts with a walkthrough and a quote in person — no guessing over the phone, no surprise charges.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <h3>Clean Outs</h3>
+        <p>Full clean outs of houses and rental units — what is left behind gets hauled out and the place gets left broom-clean and ready for the next step.</p>
+      </div>
+      <div class="service-card">
+        <h3>Turnover and Rent-Ready Work</h3>
+        <p>The whole between-tenants list handled as one job: cleaning coordination, touch-ups, small repairs, and the final walkthrough so the house is ready to show.</p>
+      </div>
+      <div class="service-card">
+        <h3>Lock Changes</h3>
+        <p>Locks changed and re-keyed between tenants, so every new tenant starts with keys that are theirs alone.</p>
+      </div>
+      <div class="service-card">
+        <h3>Light Maintenance and Repairs</h3>
+        <p>The minor fixes that pile up in a rental: sticking doors, dripping faucets, damaged trim, patching, painting touch-ups, and the small repair list every house carries.</p>
+      </div>
+      <div class="service-card">
+        <h3>Debris Removal</h3>
+        <p>Yard and house debris, old furniture, and left-behind belongings removed and hauled away.</p>
+      </div>
+      <div class="service-card">
+        <h3>Maintenance Coordination</h3>
+        <p>For work beyond our own hands, we line up the right people, get them in, and see the job through — the same coordination we have run on our own rentals for years.</p>
+      </div>
+    </div>
+    <p style="text-align:center;color:var(--muted);max-width:70ch;margin:36px auto 0;">Electrical needs are handled by a licensed electrician we work with — we place the electrical work with them, and they do it under their own licence. Other work that needs a licence — plumbing, heating and air, and permitted work — is referred to licensed local tradespeople who do that work under their own names. We never advertise work we do not do ourselves, and we do not do electrical work.</p>
+  </div>
+</section>
+
+<section id="experience" class="about">
+  <div class="wrap about-text">
+    <span class="eyebrow" style="text-align:center;">The Record Behind the Work</span>
+    <h2>Years of running rentals, put to work for yours</h2>
+    <p><strong>Michael Long bought his first rental in July 2009 and formed Potential Realty in 2010.</strong> He has run it ever since — sixteen rentals under management at its height, five houses held today.</p>
+    <p>The work was the full operation, carried by hand: leasing, tenant relations, maintenance coordination, lining up contractors and seeing their work through, bookkeeping, taxes, and legal compliance. That is years of turnovers, clean outs, lock changes, and repair lists — the same work this service now offers to other landlords and property managers.</p>
+    <p>Need the cleaning side too? Our sister service, <a href="https://potential2.github.io/triad-fresh-cleaning/">Jennifer Superior Cleaning Service</a>, handles the cleaning, and both services sit under <a href="https://potential2.github.io/potential-solutions/">Potential Solutions</a> — one call can line up the whole rent-ready job.</p>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">How It Works</span>
+      <h2>Simple, in person, in writing</h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="num">1</div>
+        <h3>Call or email</h3>
+        <p>Tell us about the house and what it needs. Jobs are scheduled by phone or email.</p>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <h3>Walkthrough and quote in person</h3>
+        <p>We walk the house with you, build the list together, and quote the job in person — before any work starts.</p>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <h3>The work gets done</h3>
+        <p>Clean out, repairs, locks, and cleaning coordination handled as one job, and the house ends ready to rent or list.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="area">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Where We Work</span>
+      <h2>Serving the Piedmont Triad</h2>
+    </div>
+    <div class="area-list">
+      <span class="area-chip">Trinity, North Carolina</span>
+      <span class="area-chip">High Point, North Carolina</span>
+      <span class="area-chip">Archdale, North Carolina</span>
+      <span class="area-chip">Greensboro, North Carolina</span>
+      <span class="area-chip">Grifton, North Carolina</span>
+      <span class="area-chip">Surrounding areas — just ask</span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-inner">
+    <div>
+      <div class="logo" style="color:#fff;">Potential <span>Maintenance</span></div>
+      <p style="margin-top:12px;font-size:0.9rem;color:rgba(255,255,255,0.6);max-width:34ch;">Rent-ready property maintenance, Piedmont Triad, North Carolina.</p>
+    </div>
+    <div>
+      <h4>More</h4>
+      <ul>
+        <li><a href="https://potential2.github.io/potential-solutions/">Potential Solutions</a></li>
+        <li><a href="https://potential2.github.io/triad-fresh-cleaning/">Cleaning Service</a></li>
+        <li><a href="#services">Services</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:+13368033688">Michael: (336) 803-3688</a></li>
+        <li><a href="mailto:potentialrealty2@gmail.com">potentialrealty2@gmail.com</a></li>
+        <li>Trinity, North Carolina area</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">&copy; 2026 Potential Maintenance.</div>
+</footer>
+
+<div class="call-bar">
+  <a class="cb-call" href="tel:+13368033688">Call Michael</a>
+  <a class="cb-quote" href="mailto:potentialrealty2@gmail.com">Email</a>
+</div>
+
+</body>
+</html>
